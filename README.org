@@ -1,0 +1,37 @@
+#+TITLE: Emacs configuration - 2.0
+
+* Preface
+
+This is an advanced Emacs configuration written from scratch.
+
+* Planning
+
+** module system
+
+- init.el (require each module)
+  - modules/
+    - sane defaults
+    - package manager
+    - setup.el
+    - necessary packages
+    - startup hooks
+    - log
+    - buffers
+    - history
+    - windows
+    - files
+    - misc
+    - keyboard
+    - completion
+    - ide
+    - org
+    - latex
+    - workspaces
+    - programs
+    - ui
+    - misc
+    - to-move
+
+** completion
+
+- TODO: TAB for complete, use fuzzy completion style
