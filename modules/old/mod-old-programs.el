@@ -51,6 +51,9 @@
   ;;     (let ((eat-shell "/usr/bin/env bash")))))
   )
 
+(-setup ghostel
+  (:global "C-c i g" ghostel))
+
 (setup eshell
   (:global "C-c i e" eshell))
 

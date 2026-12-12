@@ -33,7 +33,10 @@
   (:option dired-dwim-target t           ; copy file to other dired window cwd
            dired-auto-revert-buffer t    ; auto update file changes
            dired-switches-in-mode-line 0 ; hide switches in modeline
-           dired-listing-switches "-Ahl --group-directories-first -X")
+           dired-listing-switches "-Ahl --group-directories-first -X"
+           dired-kill-when-opening-new-dired-buffer t
+           dired-mouse-drag-files t     ; drag drop
+           )
 
   ;; dired-mode-map
   (:bind "h" #'dired-up-directory

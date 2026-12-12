@@ -139,7 +139,7 @@
 
 ;; Works best with lsp-mode.
 
-
+;; TODO: possible to use only project.el, since projectile broken over tramp?
 (-setup projectile
   (:only-if (ri/lsp-p))
 
@@ -149,7 +149,12 @@
   (:with-map projectile-command-map
     (:bind "c L" #'ri/lorri-init)
     (with-eval-after-load 'consult
-      (:bind "s r" #'consult-ripgrep))))
+      (:bind "s r" #'consult-ripgrep)))
+  (:when-loaded
+    ;; Hack: fix poor performance on TRAMP
+    (advice-add 'projectile-project-root :before-while
+                (lambda (&optional dir)
+                  (not (file-remote-p (or dir default-directory)))))))
 
 ;; all-in-one buffers, files, projects (depends on consult)
 (-setup consult-projectile
@@ -468,7 +473,7 @@
            (setq-local fill-column 80)))
   (:bind "C-c C-n" outline-next-visible-heading
          "C-c C-p" outline-previous-visible-heading)
-  
+
   ;; flycheck tweak
   (with-eval-after-load 'flycheck
     (setq-default flycheck-disabled-checkers '(emacs-lisp-checkdoc emacs-lisp)))
@@ -551,15 +556,16 @@
       )
 
     ;; fix pt.2
-    (defun ri/lsp-clients-lua-language-server-test ()
-      "(Improved) Test Lua language server binaries and files."
-      (or (and (f-exists? lsp-clients-lua-language-server-main-location)
-               (f-exists? lsp-clients-lua-language-server-bin))
-          (f-exists? (car (split-string lsp-clients-lua-language-server-command)))))
+    ;; (defun ri/lsp-clients-lua-language-server-test ()
+    ;;   "(Improved) Test Lua language server binaries and files."
+    ;;   (or (and (f-exists? lsp-clients-lua-language-server-main-location)
+    ;;            (f-exists? lsp-clients-lua-language-server-bin))
+    ;;       (f-exists? (car (split-string lsp-clients-lua-language-server-command)))))
 
-    (advice-add #'lsp-clients-lua-language-server-test
-                :override
-                #'ri/lsp-clients-lua-language-server-test)))
+    ;; (advice-add #'lsp-clients-lua-language-server-test
+    ;;             :override
+    ;;             #'ri/lsp-clients-lua-language-server-test)
+    ))
 
 
 ;;;;; Rust
@@ -724,6 +730,15 @@
     (ri/java-mode-setup 'java-mode))
   (with-eval-after-load 'java-ts-mode
     (ri/java-mode-setup 'java-ts-mode)))
+
+;;;;; Typescript
+
+;; (elpaca-wait)
+
+(with-eval-after-load 'treesit
+  (add-to-list 'auto-mode-alist '("\\.tsx\\'" . tsx-ts-mode)))
+
+;; (elpaca-wait)
 
 ;;;;; C
 
@@ -999,7 +1014,7 @@
                (setq-local make-window-start-visible t))))
     ;; -- Emacs Lisp mode --
     (:with-hook emacs-lisp-mode-hook
-      (defvar ri/emacs-lisp-outline-regexp "^\\(;;;+ .*\\|(\\)" ; "^\\(;;;+\\) .*"
+      (defvar ri/emacs-lisp-outline-regexp "^;;;+ .*" ; "^\\(;;;+ .*\\|(\\)" ; "^\\(;;;+\\) .*"
         "The regexp to match for Elisp header comments.")
       (:hook (lambda ()
                (outline-indent-minor-mode)

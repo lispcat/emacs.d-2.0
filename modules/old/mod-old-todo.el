@@ -803,5 +803,13 @@ a buffer-local variable `emms-playlistedit-orig-path'."
 ;;   "")
 
 
+;;; TRAMP
+
+(with-eval-after-load 'tramp
+  ;; (setq tramp-ssh-controlmaster-options "-X")
+  (add-to-list 'tramp-remote-process-environment "QUOTING_STYLE=literal") ;; fix 
+  )
+
+
 (provide 'mod-old-todo)
 ;;; mod-old-todo.el ends here

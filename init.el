@@ -48,11 +48,11 @@
 
 ;; -- Init modules --
 
-(require 'init-helper-functions)  ; provides +safe-progn and more
+(require 'init-helper-functions)  ; provides -safe-progn and more
 (require 'init-package-manager)   ; initializes package manager
 (require 'init-setup-macro)       ; installs and configures setup.el
-(+require 'init-no-littering) ; installs and initializes no-littering
-(+require 'init-dependencies) ; installs packages needed for modules
+(-require 'init-no-littering) ; installs and initializes no-littering
+(-require 'init-dependencies) ; installs packages needed for modules
 
 ;; -- Modules --
 
@@ -102,34 +102,34 @@
 ;; - Workflows: org-roam, org-agenda
 
 ;; generic
-(+require 'mod-old-completion)
+(-require 'mod-old-completion)
 
 ;; overarching
-(+require 'mod-old-keyboard)
-(+require 'mod-old-workspaces)
+(-require 'mod-old-keyboard)
+(-require 'mod-old-workspaces)
 
 ;; built-in mechanics
-(+require 'mod-old-history)
-(+require 'mod-old-buffers)
-(+require 'mod-old-windows)
-(+require 'mod-old-ui)
+(-require 'mod-old-history)
+(-require 'mod-old-buffers)
+(-require 'mod-old-windows)
+(-require 'mod-old-ui)
 
 ;; built-in programs
-(+require 'mod-old-files)
+(-require 'mod-old-files)
 
 ;; external programs
-(+require 'mod-old-programs)
+(-require 'mod-old-programs)
 
 ;; org workflows
-(+require 'mod-old-org)
+(-require 'mod-old-org)
 
 ;; code workflows
-(+require 'mod-old-ide)
-(+require 'mod-old-latex)
+(-require 'mod-old-ide)
+(-require 'mod-old-latex)
 
 ;; ;; misc
-(+require 'mod-old-misc)
-(+require 'mod-old-todo)
+(-require 'mod-old-misc)
+(-require 'mod-old-todo)
 
 (message "> End of loading modules.")
 

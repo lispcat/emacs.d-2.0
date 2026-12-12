@@ -25,7 +25,7 @@
 
 ;;; Code:
 
-(defmacro +safe-progn (&rest body)
+(defmacro -safe-progn (&rest body)
   "`progn' with soft error handling."
   (declare (indent defun))
   `(condition-case-unless-debug e
@@ -33,14 +33,14 @@
      (error (display-warning (make-symbol file)
                              (error-message-string e) :error))))
 
-(defmacro +require (&rest args)
+(defmacro -require (&rest args)
   "`require' but with soft error handling."
-  `(+safe-progn
+  `(-safe-progn
      (require ,@args)))
 
-(defmacro +load (&rest args)
+(defmacro -load (&rest args)
   "`load' but with soft error handling."
-  `(+safe-progn
+  `(-safe-progn
      (load ,@args)))
 
 (defun ri/benchmark-lambdas (f1 f2 &optional n)

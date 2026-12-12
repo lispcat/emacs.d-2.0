@@ -32,8 +32,12 @@
   (defun +fontconfig ()
     (set-face-attribute
      'default nil :font
-     ;; "-*-tamzenforpowerline-medium-*-*-*-20-*-*-*-*-*-*-*"
+
+     ;; "-Misc-TamzenForPowerline-regular-normal-normal-*-16-*-*-*-c-80-iso10646-1"
+
      "-*-tamzenforpowerline-regular-*-*-*-16-*-*-*-*-*-*-*"
+     ;; "-*-tamzenforpowerline-medium-*-*-*-16-*-*-*-*-*-*-*"
+     ;; "-*-tamzenforpowerline-medium-*-*-*-20-*-*-*-*-*-*-*"
      ;; "-*-Ttyp0-regular-*-*-*-17-*-*-*-*-*-*-*"
      ;; "-*-profont-*-*-*-*-15-*-*-*-*-*-*-*"
      ;; "-*-Zpix-*-*-*-*-15-*-*-*-*-*-*-*"

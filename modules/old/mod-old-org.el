@@ -158,10 +158,10 @@
 ;; Slices rendered images in org files such that keyboard scrolling is smooth.
 
 
-(-setup (image-slicing :host github :repo "ginqi7/image-slicing")
-  (:autoload image-slicing-mode)
-  (:hook-into org-mode-hook)
-  (:option image-slicing-newline-trailing-text nil))
+;; (-setup (image-slicing :host github :repo "ginqi7/image-slicing")
+;;   (:autoload image-slicing-mode)
+;;   (:hook-into org-mode-hook)
+;;   (:option image-slicing-newline-trailing-text nil))
 
 
 ;;;;; fonts
@@ -336,7 +336,8 @@
   (:option
    ;; agenda files
    org-agenda-files
-   `("~/Notes/denote/20250728T235116--todo__todo.org")
+   `("~/Notes/denote/20250728T235116--todo__todo.org"
+     "~/Notes/denote/classes/20260112T165913--todo__class.org")
 
    ;; mark DONE only if all subtasks are DONE
    org-enforce-todo-dependencies t

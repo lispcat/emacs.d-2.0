@@ -357,6 +357,7 @@
 ;;;;; Tempel:
 
 (-setup tempel-collection
+  :disabled
   (:load-after tempel))
 
 (-setup tempel

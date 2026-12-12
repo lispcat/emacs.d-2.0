@@ -35,19 +35,22 @@
                  `(("\\lnt"   . ?¬)
                    ("\\land"  . ?∧)
                    ("\\lor"   . ?∨)
-                   ("\\lev"   . ?≡)
+                   ("\\eqv"   . ?≡)
                    ("\\nlev"  . ?≢)
                    ("\\lrarr" . ?↔)
                    ("\\bic"   . ?↔)
                    ("\\To"  . ?⇒)
+                   ("\\ent"  . ?⊢)
                    ("\\allint" . ?ℤ)
                    ("\\tf" . ?∴)
                    ("\\isct" . ?∩)
                    ("\\ints" . ?∩)
+                   ("\\rand" . ?∩)
                    ("\\union" . ?∪)
                    ("\\unn" . ?∪)
-                   ("\\sst" . ?⊆)
-                   ("\\psst" . ?⊂)
+                   ("\\ror" . ?∪)
+                   ("\\ssteq" . ?⊆)
+                   ("\\sst" . ?⊂)
                    ("\\nin" . ?∉)
                    ("\\*" . ?·)
                    ("\\boxul"  . ?┌)    ; box upper-left
@@ -63,6 +66,7 @@
                    ("\\boxc"   . ?┼)    ; box cross
                    ;; ("\\vec"   . ?̅)
                    ("\\vec"   . ?̄)
+                   ("\\emptybox"   . ?☐)
                    ("_y" . ?ᵧ)
                    )))))
 
@@ -107,7 +111,7 @@
 
 ;;;; syntax highlighting on org-latex exports
 
-(setup org
+(-setup org
   (:option org-latex-src-block-backend 'minted
            org-latex-minted-langs
            '((python "python")

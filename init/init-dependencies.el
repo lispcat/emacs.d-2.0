@@ -34,6 +34,7 @@
 ;; - Dash
 ;; - Exec-path-from-shell
 ;; - Consult
+;; - Consult-dir
 
 ;;; Code:
 
@@ -235,9 +236,9 @@ This is the non-anaphoric version - VALUE is passed as an argument to FORM."
 ;;;;; Consult-dir
 
 ;; Entrypoints for find-file.
-;; 
+;;
 ;; Binds in leader-f/d heading.
-;; 
+;;
 ;; #+begin_src elisp
 
 (-setup consult-dir)
